@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head><link rel="stylesheet" href="style.css"></head>
+<body>
+
+  <nav id="nav" hidden>
+    <b>PAPER & PEN</b>
+    <button onclick="go('home')">Home</button>
+    <button onclick="go('shop')">Shop (<span id="c">0</span>)</button>
+    <button onclick="go('cart')">Cart</button>
+  </nav>
+
+  <!-- 1. LOGIN -->
+  <div id="login" class="page center">
+    <div class="box">
+      <h2>Login</h2>
+      <input id="u" placeholder="Name"><br>
+      <input type="password" placeholder="Password"><br>
+      <button onclick="start()">Enter</button>
+    </div>
+  </div>
+
+  <!-- 2. HOME WITH VIDEO -->
+  <div id="home" class="page hero" hidden>
+    <video autoplay muted loop poster="home.webp"><source src="hero-video.mp4"></video>
+    <h1 id="hi">Welcome</h1>
+    <button onclick="go('shop')">Shop Now</button>
+  </div>
+
+  <!-- 3. SHOP -->
+  <div id="shop" class="page grid" hidden></div>
+
+  <!-- 4. CART -->
+  <div id="cart" class="page pad" hidden>
+    <h2>Total: ₹<span id="t">0</span></h2>
+    <div id="list"></div>
+    <button onclick="alert('Order Placed!')">Buy Now</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
