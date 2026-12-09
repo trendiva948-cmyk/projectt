@@ -4,37 +4,44 @@
 <body>
 
   <nav id="nav" hidden>
-    <b>PAPER & PEN</b>
-    <button onclick="go('home')">Home</button>
-    <button onclick="go('shop')">Shop (<span id="c">0</span>)</button>
-    <button onclick="go('cart')">Cart</button>
+    <b>✒️ PAPER & PEN</b>
+    <div>
+      <a onclick="go('home')">Home</a>
+      <a onclick="go('shop')">Shop (<span id="c">0</span>)</a>
+      <a onclick="go('cart')">Cart</a>
+    </div>
   </nav>
 
-  <!-- 1. LOGIN -->
+  <!-- 1. LOGIN & SIGNUP -->
   <div id="login" class="page center">
-    <div class="box">
-      <h2>Login</h2>
-      <input id="u" placeholder="Name"><br>
-      <input type="password" placeholder="Password"><br>
-      <button onclick="start()">Enter</button>
+    <div class="glass">
+      <h2>✒️ Paper & Pen</h2>
+      <input id="u" placeholder="Your Name">
+      <input type="password" placeholder="Password">
+      <button class="btn" onclick="start()">Login / Sign Up →</button>
     </div>
   </div>
 
-  <!-- 2. HOME WITH VIDEO -->
+  <!-- 2. 2026 VIDEO HOME -->
   <div id="home" class="page hero" hidden>
-    <video autoplay muted loop poster="home.webp"><source src="hero-video.mp4"></video>
+    <video autoplay muted loop poster="https://github.io">
+      <source src="hero-video.mp4">
+    </video>
     <h1 id="hi">Welcome</h1>
-    <button onclick="go('shop')">Shop Now</button>
+    <button class="btn" onclick="go('shop')">Shop Now →</button>
   </div>
 
-  <!-- 3. SHOP -->
-  <div id="shop" class="page grid" hidden></div>
+  <!-- 3. FLIPKART/MYNTRA SHOP -->
+  <div id="shop" class="page pad" hidden>
+    <input id="q" placeholder="🔍 Search..." onkeyup="show()">
+    <div id="grid" class="grid"></div>
+  </div>
 
-  <!-- 4. CART -->
+  <!-- 4. CART & ORDERS -->
   <div id="cart" class="page pad" hidden>
-    <h2>Total: ₹<span id="t">0</span></h2>
+    <h2>🛒 Total: ₹<span id="t">0</span></h2>
     <div id="list"></div>
-    <button onclick="alert('Order Placed!')">Buy Now</button>
+    <button class="btn" onclick="alert('Order Placed!'); list.innerHTML=''; t.innerText=0; c.innerText=0">Place Order</button>
   </div>
 
   <script src="script.js"></script>
